@@ -239,12 +239,14 @@
       }
     }
 
+    const normTitleKey = (s) => String(s || "").trim().normalize("NFC").toLocaleLowerCase("tr-TR");
+
     async function loadCovers() {
       try {
         const res = await fetch(`/catalog.json?t=${Date.now()}`);
         const data = await res.json();
         for (const item of data.items || []) {
-          if (item.title) catalogMap.set(item.title.trim().toLowerCase(), item);
+          if (item.title) catalogMap.set(normTitleKey(item.title), item);
         }
       } catch {}
     }
@@ -337,7 +339,7 @@
     function renderLyricsModal() {
       const t = titleEl.textContent || "WerrOzan FM";
       const a = artistEl.textContent || "WerrOzan Topluluk";
-      const m = currentMatch || catalogMap.get(t.trim().toLowerCase()) || null;
+      const m = currentMatch || catalogMap.get(normTitleKey(t)) || null;
       lmTitle.textContent = t;
       lmArtist.textContent = a;
       if (m?.style) {
@@ -350,7 +352,23 @@
     }
 
     async function openLyricsModal() {
-      if (!catalogMap.size) await loadCovers();
+      const t = titleEl.textContent || "";
+      let m = currentMatch || catalogMap.get(normTitleKey(t)) || null;
+      if (!m || m.lyrics === undefined) {
+        await loadCovers();
+        m = catalogMap.get(normTitleKey(t)) || null;
+      }
+      if ((!m || m.lyrics === undefined) && t) {
+        try {
+          const r = await fetch(`https://ozan-api.werr.io/v1/public/songs?limit=10&q=${encodeURIComponent(t)}`);
+          const d = await r.json();
+          const hit = (d.items || []).find((x) => normTitleKey(x.title) === normTitleKey(t));
+          if (hit) {
+            catalogMap.set(normTitleKey(hit.title), hit);
+            currentMatch = hit;
+          }
+        } catch {}
+      }
       renderLyricsModal();
       lyricsModal.style.display = "flex";
     }
@@ -379,7 +397,7 @@
           artist = fullTitle.slice(0, idx).trim();
           title = fullTitle.slice(idx + 3).trim();
         }
-        const match = catalogMap.get(title.toLowerCase());
+        const match = catalogMap.get(normTitleKey(title));
         currentMatch = match || null;
         if (!artist && match?.author_name) artist = match.author_name;
         const cov = (match?.cover_url && /\.(png|jpe?g|webp)/i.test(match.cover_url)) ? match.cover_url : "./icon-512.png";
