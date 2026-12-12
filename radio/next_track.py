@@ -6,7 +6,7 @@ import random
 import sys
 import urllib.request
 
-API_URL = "https://ozan-api.werr.io/v1/public/songs?sort=latest&limit=100"
+API_BASE = "https://ozan-api.werr.io/v1/public/songs?sort=newest&limit=50"
 TMP_DIR = "/tmp/werrozan-radio/tracks"
 QUEUE_FILE = "/tmp/werrozan-radio/shuffle_queue.json"
 CACHE_LIST = "/tmp/werrozan-radio/catalog_cache.json"
@@ -14,9 +14,20 @@ WEB_CATALOG = "/var/www/rad.werr.io/catalog.json"
 
 def fetch_songs():
     try:
-        req = urllib.request.Request(API_URL, headers={"User-Agent": "WerrOzan-Radio/1.0"})
-        data = json.loads(urllib.request.urlopen(req, timeout=12).read().decode("utf-8"))
-        items = [s for s in (data.get("items") or []) if s.get("audio_url")]
+        items = []
+        seen_ids = set()
+        page = 1
+        total_pages = 1
+        while page <= total_pages and page <= 200:
+            req = urllib.request.Request(f"{API_BASE}&page={page}", headers={"User-Agent": "WerrOzan-Radio/1.0"})
+            data = json.loads(urllib.request.urlopen(req, timeout=12).read().decode("utf-8"))
+            total_pages = int(data.get("total_pages") or 1)
+            for s in (data.get("items") or []):
+                sid = s.get("id")
+                if s.get("audio_url") and sid and sid not in seen_ids:
+                    seen_ids.add(sid)
+                    items.append(s)
+            page += 1
         if items:
             with open(CACHE_LIST, "w", encoding="utf-8") as f:
                 json.dump(items, f, ensure_ascii=False)
