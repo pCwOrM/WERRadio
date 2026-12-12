@@ -32,7 +32,13 @@ def fetch_songs():
             with open(CACHE_LIST, "w", encoding="utf-8") as f:
                 json.dump(items, f, ensure_ascii=False)
             try:
-                lite = [{"title": s.get("title"), "author_name": s.get("author_name"), "cover_url": s.get("cover_url")} for s in items]
+                lite = [{
+                    "title": s.get("title"),
+                    "author_name": s.get("author_name"),
+                    "cover_url": s.get("cover_url"),
+                    "lyrics": s.get("lyrics") or "",
+                    "style": s.get("style") or "",
+                } for s in items]
                 tmp_c = WEB_CATALOG + ".tmp"
                 with open(tmp_c, "w", encoding="utf-8") as cf:
                     json.dump({"items": lite}, cf, ensure_ascii=False)

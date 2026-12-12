@@ -73,13 +73,35 @@
     .play-btn:active { transform:scale(0.98); }
     .vol-wrap { display:flex; align-items:center; gap:8px; background:#0b101b; border:1px solid var(--border); border-radius:12px; padding:8px 12px; min-height:48px; }
     input[type="range"] { width:88px; accent-color:#38bdf8; cursor:pointer; }
-    .links { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; padding-top:8px; border-top:1px solid rgba(35,48,77,0.6); }
+    .links { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; padding-top:8px; border-top:1px solid rgba(35,48,77,0.6); }
     .btn-link {
       text-decoration:none; color:var(--muted); font-size:0.78rem; font-weight:600; min-height:40px;
       padding:8px 8px; border-radius:10px; border:1px solid var(--border); background:#0b101b;
       display:inline-flex; align-items:center; justify-content:center; text-align:center;
+      cursor:pointer; font-family:inherit;
     }
     .btn-link:hover { color:var(--text); border-color:var(--cyan); }
+    .modal-overlay {
+      position:fixed; inset:0; background:rgba(4,7,14,0.82); backdrop-filter:blur(6px);
+      display:none; align-items:center; justify-content:center; padding:16px; z-index:100;
+    }
+    .modal-card {
+      position:relative; width:100%; max-width:520px; max-height:84dvh; overflow:auto;
+      background:var(--panel); border:1px solid var(--border); border-radius:16px;
+      padding:20px; box-shadow:0 24px 60px rgba(0,0,0,0.6); display:grid; gap:10px;
+    }
+    .modal-close {
+      position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:10px;
+      border:1px solid var(--border); background:#0b101b; color:var(--text);
+      font-size:1rem; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;
+    }
+    .modal-style { font-size:0.76rem; color:var(--cyan); background:#0b101b; border:1px solid var(--border); border-radius:10px; padding:8px 10px; }
+    .modal-lyrics {
+      margin:0; white-space:pre-wrap; word-break:break-word; font-family:inherit;
+      font-size:0.9rem; line-height:1.58; color:var(--text);
+      background:#0b101b; border:1px solid var(--border); border-radius:12px; padding:14px;
+      max-height:52dvh; overflow:auto;
+    }
     .foot { margin-top:14px; text-align:center; font-size:0.74rem; color:var(--muted); max-width:520px; line-height:1.5; }
     .foot a { color:var(--muted); text-decoration:none; }
     .foot a:hover { color:var(--cyan); }
@@ -88,6 +110,7 @@
       .cover { width:70px; height:70px; }
       .vol-wrap { width:100%; justify-content:space-between; }
       .vol-wrap input[type="range"] { flex:1; width:auto; }
+      .links { grid-template-columns:repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -126,11 +149,22 @@
     </div>
 
     <div class="links">
+      <button id="btnLyrics" class="btn-link" type="button">📜 Sözler</button>
       <a class="btn-link" href="https://ozan.werr.io/kesfet.html">🎧 Keşfet</a>
       <a class="btn-link" href="https://ozan.werr.io/">🎹 Stüdyo</a>
       <a class="btn-link" href="/stream.m3u">📻 .M3U</a>
     </div>
   </main>
+
+  <div id="lyricsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="lmTitle">
+    <div class="modal-card">
+      <button id="lmClose" class="modal-close" type="button" aria-label="Kapat">✕</button>
+      <h3 id="lmTitle" style="margin:0 36px 0 0; font-size:1.08rem;">—</h3>
+      <div id="lmArtist" style="font-size:0.84rem; color:var(--cyan);">—</div>
+      <div id="lmStyle" class="modal-style" style="display:none;"></div>
+      <pre id="lmLyrics" class="modal-lyrics"></pre>
+    </div>
+  </div>
 
   <footer class="foot">
     © 2026 <a href="https://werr.io" target="_blank" rel="noopener">ITouch Systems · Çukurova Üniversitesi Teknokent</a> · <a href="mailto:ask@answerr.me">ask@answerr.me</a>
@@ -293,6 +327,43 @@
       .replace(/&gt;/g, ">")
       .replace(/&amp;/g, "&");
 
+    const lyricsModal = document.getElementById("lyricsModal");
+    const lmTitle = document.getElementById("lmTitle");
+    const lmArtist = document.getElementById("lmArtist");
+    const lmStyle = document.getElementById("lmStyle");
+    const lmLyrics = document.getElementById("lmLyrics");
+    let currentMatch = null;
+
+    function renderLyricsModal() {
+      const t = titleEl.textContent || "WerrOzan FM";
+      const a = artistEl.textContent || "WerrOzan Topluluk";
+      const m = currentMatch || catalogMap.get(t.trim().toLowerCase()) || null;
+      lmTitle.textContent = t;
+      lmArtist.textContent = a;
+      if (m?.style) {
+        lmStyle.textContent = `Stil: ${m.style}`;
+        lmStyle.style.display = "block";
+      } else {
+        lmStyle.style.display = "none";
+      }
+      lmLyrics.textContent = (m?.lyrics && m.lyrics.trim()) ? m.lyrics.trim() : "(Bu parça enstrümantal veya söz kaydedilmemiş.)";
+    }
+
+    async function openLyricsModal() {
+      if (!catalogMap.size) await loadCovers();
+      renderLyricsModal();
+      lyricsModal.style.display = "flex";
+    }
+
+    function closeLyricsModal() {
+      lyricsModal.style.display = "none";
+    }
+
+    document.getElementById("btnLyrics")?.addEventListener("click", openLyricsModal);
+    document.getElementById("lmClose")?.addEventListener("click", closeLyricsModal);
+    lyricsModal?.addEventListener("click", (e) => { if (e.target === lyricsModal) closeLyricsModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLyricsModal(); });
+
     async function pollNowPlaying() {
       try {
         const res = await fetch(`/status-json.xsl?t=${Date.now()}`);
@@ -309,6 +380,7 @@
           title = fullTitle.slice(idx + 3).trim();
         }
         const match = catalogMap.get(title.toLowerCase());
+        currentMatch = match || null;
         if (!artist && match?.author_name) artist = match.author_name;
         const cov = (match?.cover_url && /\.(png|jpe?g|webp)/i.test(match.cover_url)) ? match.cover_url : "./icon-512.png";
         titleEl.textContent = title || "WerrOzan FM";
@@ -318,6 +390,7 @@
         liveEl.textContent = listeners > 0 ? `CANLI · ${listeners} Dinleyici` : "CANLI";
         statsEl.textContent = `MP3 ${src.bitrate || 192} kbps · Kesintisiz Crossfade`;
         updateMediaSession(titleEl.textContent, artistEl.textContent, cov);
+        if (lyricsModal && lyricsModal.style.display === "flex") renderLyricsModal();
       } catch {}
     }
 
