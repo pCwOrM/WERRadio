@@ -1,5 +1,10 @@
 <div align="center">
   <img src="web/icon-192.png" alt="WERRadio Logo" width="110" />
+
+[![Live Radio](https://img.shields.io/badge/Live_Radio-werrad.io-0ea5e9?style=for-the-badge)](https://werrad.io/)
+[![Radio-Browser Verified](https://img.shields.io/badge/Radio--Browser-Verified_MP3_192kbps-10b981?style=for-the-badge)](https://www.radio-browser.info/history/ea3f5612-dcc7-48e3-84c4-780ea182f096)
+[![License: BSL 1.1](https://img.shields.io/badge/License-BSL_1.1-f59e0b?style=for-the-badge)](LICENSE)
+
 </div>
 
 # WERRadio (`werrad.io`)
@@ -46,6 +51,7 @@ python -m http.server 8080 --directory web
 - **Radio-Browser.info İstasyon UUID:** `ea3f5612-dcc7-48e3-84c4-780ea182f096`
 - **Radio-Browser.info İstasyon Sayfası:** https://www.radio-browser.info/history/ea3f5612-dcc7-48e3-84c4-780ea182f096
 - **Radio-Browser.info Arama:** https://www.radio-browser.info/search?name=WerrOzan%20FM
+- **Doğrulama Durumu:** Verified (`lastcheckok: 1`, `ssl_error: 0`, `MP3 192 kbps`, `url_resolved: https://werrad.io/stream`, `TR-01 / Adana`, ilk doğrulama: `2026-12-21T14:12:13Z`)
 
 ## İşbirliği & Katkı Akışı
 
