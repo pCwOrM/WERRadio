@@ -1,5 +1,5 @@
-const CACHE_NAME = "werrozan-fm-v6";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+const CACHE_NAME = "werrozan-fm-v7";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./favicon.ico", "./favicon-32x32.png", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();

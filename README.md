@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="web/icon-192.png" alt="WERRadio Logo" width="110" />
+</div>
+
 # WERRadio (`werrad.io`)
 
 **WERRadio**, WerrOzan 53-Koma & Güneş Dili AI müzik ekosisteminden beslenen, düşük bellekli (~120 MB RAM) ve minimum disk kullanımlı (<50 MB dönen arabellek) **7/24 kesintisiz internet radyosu** ve kurulabilir **PWA (App-Like)** radyo arayüzüdür.
@@ -24,7 +28,7 @@ python -m http.server 8080 --directory web
 
 ## Klasör Yapısı
 
-- `web/` — Kurulabilir PWA radyo arayüzü (`index.html`, `manifest.webmanifest`, `sw.js`, `stream.m3u`, `icon-192.png`, `icon-512.png`).
+- `web/` — Kurulabilir PWA radyo arayüzü (`index.html`, `manifest.webmanifest`, `sw.js`, `stream.m3u`, `favicon.ico`, `favicon-32x32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`).
   - Canlı **Şu An Çalıyor** (`/status-json.xsl` + Türkçe HTML entity çözümü + aynı kökenli `/catalog.json`).
   - Dinamik kayan sekme başlığı (`document.title`), kilit ekranı `MediaSession` ve mobil uyku/ağ kopması otomatik yeniden bağlanma (`scheduleReconnect`).
 - `radio/` — Sunucu yayın bileşenleri:
@@ -32,6 +36,16 @@ python -m http.server 8080 --directory web
   - `werrozan.liq.example`: Liquidsoap 2.2.4 yapılandırma şablonu (`crossfade(duration=2.5)` + `mksafe`).
   - `icecast.xml.example`: `127.0.0.1:8000` yerel dinlemeli, mobil uyku dayanımlı (`queue-size: 2097152`, `burst-size: 131072`) Icecast2 şablonu.
   - `rad.werr.io.conf.example`: Güvenlik başlıklı Apache2 ters vekil şablonu.
+
+## 📡 Canlı Yayın & Dizin Kimliği (Radio-Browser.info)
+
+- **Ana Web Sitesi:** https://werrad.io/ *(eski `rad.werr.io` adresi otomatik yönlendirilir)*
+- **Doğrudan Ses Akışı:** `https://werrad.io/stream` *(MP3 · 192 kbps · Icecast2)*
+- **M3U Çalma Listesi:** `https://werrad.io/stream.m3u`
+- **Logo / Favicon:** `https://werrad.io/icon-512.png`
+- **Radio-Browser.info İstasyon UUID:** `ea3f5612-dcc7-48e3-84c4-780ea182f096`
+- **Radio-Browser.info İstasyon Sayfası:** https://www.radio-browser.info/history/ea3f5612-dcc7-48e3-84c4-780ea182f096
+- **Radio-Browser.info Arama:** https://www.radio-browser.info/search?name=WerrOzan%20FM
 
 ## İşbirliği & Katkı Akışı
 

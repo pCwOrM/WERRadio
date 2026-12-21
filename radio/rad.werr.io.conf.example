@@ -10,6 +10,9 @@
     <LocationMatch "^/(sw\.js|manifest\.webmanifest)$">
         Header set Cache-Control "no-cache, must-revalidate"
     </LocationMatch>
+    <LocationMatch "\.(png|ico|webmanifest)$">
+        Header set Access-Control-Allow-Origin "*"
+    </LocationMatch>
 
     ProxyPreserveHost On
     ProxyPass /stream http://127.0.0.1:8000/stream
@@ -52,11 +55,14 @@
 
     Alias /catalog.json /var/www/rad.werr.io/catalog.json
     Alias /stream.m3u /var/www/rad.werr.io/stream.m3u
+    Alias /favicon.ico /var/www/rad.werr.io/favicon.ico
+    Alias /favicon-32x32.png /var/www/rad.werr.io/favicon-32x32.png
+    Alias /apple-touch-icon.png /var/www/rad.werr.io/apple-touch-icon.png
     Alias /icon-192.png /var/www/rad.werr.io/icon-192.png
     Alias /icon-512.png /var/www/rad.werr.io/icon-512.png
 
     RewriteEngine On
-    RewriteCond %{REQUEST_URI} !^/(|index\.html|sw\.js|stream|status-json\.xsl|catalog\.json|stream\.m3u|icon-192\.png|icon-512\.png)$
+    RewriteCond %{REQUEST_URI} !^/(|index\.html|sw\.js|stream|status-json\.xsl|catalog\.json|stream\.m3u|favicon\.ico|favicon-32x32\.png|apple-touch-icon\.png|icon-192\.png|icon-512\.png)$
     RewriteRule ^ https://werrad.io/ [R=301,L]
 
     <Directory /var/www/rad-redirect>
