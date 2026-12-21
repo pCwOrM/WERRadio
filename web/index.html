@@ -256,6 +256,11 @@
     const artistEl = document.getElementById("trackArtist");
     const statsEl = document.getElementById("trackStats");
     const coverEl = document.getElementById("cover");
+    coverEl?.addEventListener("error", () => {
+      if (!coverEl.src.includes("icon-512.png")) {
+        coverEl.src = "./icon-512.png?v=2";
+      }
+    });
     const liveEl = document.getElementById("liveState");
     const BASE_TITLE = "WerrOzan FM — Canlı 53-Koma & Güneş Dili AI Radyo";
     let catalogMap = new Map();
@@ -453,7 +458,7 @@
         const match = catalogMap.get(normTitleKey(title));
         currentMatch = match || null;
         if (!artist && match?.author_name) artist = match.author_name;
-        const cov = (match?.cover_url && /\.(png|jpe?g|webp)/i.test(match.cover_url)) ? match.cover_url : "./icon-512.png";
+        const cov = (match?.cover_url && /\.(png|jpe?g|webp|svg)(\?|$)/i.test(match.cover_url)) ? match.cover_url : "./icon-512.png?v=2";
         titleEl.textContent = title || "WerrOzan FM";
         artistEl.textContent = artist || "WerrOzan Topluluk";
         coverEl.src = cov;
