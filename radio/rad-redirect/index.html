@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>WerrOzan FM — Yeni Adres: werrad.io</title>
+  <link rel="canonical" href="https://werrad.io/" />
+  <noscript><meta http-equiv="refresh" content="0;url=https://werrad.io/?from=rad" /></noscript>
+  <meta name="theme-color" content="#080b12" />
+  <style>
+    :root { --bg:#080b12; --panel:#101624; --border:#23304d; --text:#eef2ff; --muted:#9fb0d6; --accent:#f59e0b; --cyan:#38bdf8; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100dvh; font-family:Inter,system-ui,-apple-system,sans-serif;
+      background:radial-gradient(circle at 15% 10%, #16223d 0%, var(--bg) 55%);
+      color:var(--text); display:flex; align-items:center; justify-content:center; padding:20px 14px;
+    }
+    .card {
+      width:100%; max-width:460px; background:rgba(16,22,36,0.95); border:1px solid var(--border);
+      border-radius:18px; padding:22px; box-shadow:0 20px 50px rgba(0,0,0,0.45); display:grid; gap:14px; text-align:center;
+    }
+    .logo { width:64px; height:64px; border-radius:14px; margin:0 auto; }
+    h1 { margin:0; font-size:1.25rem; }
+    p { margin:0; font-size:0.9rem; line-height:1.55; color:var(--muted); }
+    .cta {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:12px 18px;
+      border-radius:12px; text-decoration:none; font-weight:800; font-size:0.95rem;
+      background:linear-gradient(135deg,#f59e0b,#38bdf8); color:#050a12;
+    }
+    .tip {
+      font-size:0.8rem; color:#bae6fd; background:rgba(56,189,248,0.1);
+      border:1px solid rgba(56,189,248,0.35); border-radius:12px; padding:10px 12px; line-height:1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="card" id="migrateCard" style="display:none;">
+    <img class="logo" src="./icon-192.png" alt="WerrOzan FM" />
+    <h1>WerrOzan FM Taşındı</h1>
+    <p>Radyo artık yeni adresimiz <strong>werrad.io</strong> üzerinden kesintisiz yayın yapıyor.</p>
+    <div class="tip">
+      Bu uygulamayı telefonunuza veya bilgisayarınıza kurduysanız, eski <strong>rad.werr.io</strong> kısayolunu silip <strong>werrad.io</strong> açıldığında <strong>📲 Kur</strong> (iPhone/iPad'de <em>Paylaş → Ana Ekrana Ekle</em>) ile yeniden kurabilirsiniz.
+    </div>
+    <a class="cta" href="https://werrad.io/?from=rad">📻 werrad.io'yu Aç</a>
+  </main>
+  <script>
+    (async function () {
+      const target = "https://werrad.io/?from=rad" + (window.location.hash || "");
+      const isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      try {
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+      } catch {}
+      try {
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.unregister()));
+        }
+      } catch {}
+      if (!isStandalone) {
+        window.location.replace(target);
+      } else {
+        document.getElementById("migrateCard").style.display = "grid";
+      }
+    })();
+  </script>
+</body>
+</html>

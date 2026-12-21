@@ -1,11 +1,15 @@
 <VirtualHost 127.0.0.1:8088>
-    ServerName rad.werr.io
+    ServerName werrad.io
     DocumentRoot /var/www/rad.werr.io
 
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+    <LocationMatch "^/(sw\.js|manifest\.webmanifest)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </LocationMatch>
 
     ProxyPreserveHost On
     ProxyPass /stream http://127.0.0.1:8000/stream
@@ -14,6 +18,48 @@
     ProxyPassReverse /status-json.xsl http://127.0.0.1:8000/status-json.xsl
 
     <Directory /var/www/rad.werr.io>
+        Options -Indexes
+        AllowOverride None
+        Require all granted
+    </Directory>
+
+    ErrorLog ${APACHE_LOG_DIR}/werrad.io-error.log
+    CustomLog ${APACHE_LOG_DIR}/werrad.io-access.log combined
+</VirtualHost>
+
+<VirtualHost 127.0.0.1:8088>
+    ServerName www.werrad.io
+    Redirect 301 / https://werrad.io/
+</VirtualHost>
+
+<VirtualHost 127.0.0.1:8088>
+    ServerName rad.werr.io
+    DocumentRoot /var/www/rad-redirect
+
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    <LocationMatch "^/(|index\.html|sw\.js)$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate"
+    </LocationMatch>
+
+    ProxyPreserveHost On
+    ProxyPass /stream http://127.0.0.1:8000/stream
+    ProxyPassReverse /stream http://127.0.0.1:8000/stream
+    ProxyPass /status-json.xsl http://127.0.0.1:8000/status-json.xsl
+    ProxyPassReverse /status-json.xsl http://127.0.0.1:8000/status-json.xsl
+
+    Alias /catalog.json /var/www/rad.werr.io/catalog.json
+    Alias /stream.m3u /var/www/rad.werr.io/stream.m3u
+    Alias /icon-192.png /var/www/rad.werr.io/icon-192.png
+    Alias /icon-512.png /var/www/rad.werr.io/icon-512.png
+
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !^/(|index\.html|sw\.js|stream|status-json\.xsl|catalog\.json|stream\.m3u|icon-192\.png|icon-512\.png)$
+    RewriteRule ^ https://werrad.io/ [R=301,L]
+
+    <Directory /var/www/rad-redirect>
         Options -Indexes
         AllowOverride None
         Require all granted

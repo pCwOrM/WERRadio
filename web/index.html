@@ -9,8 +9,8 @@
   <meta property="og:site_name" content="WerrOzan FM" />
   <meta property="og:title" content="WerrOzan FM — Canlı AI Müzik Radyosu" />
   <meta property="og:description" content="53-Koma Türk Makamı, Güneş Dili diksiyon ve WERR Z/9Z motoruyla üretilen eserlerden 7/24 kesintisiz shuffle canlı yayın." />
-  <meta property="og:url" content="https://rad.werr.io/" />
-  <meta property="og:image" content="https://rad.werr.io/icon-512.png" />
+  <meta property="og:url" content="https://werrad.io/" />
+  <meta property="og:image" content="https://werrad.io/icon-512.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="512" />
   <meta property="og:image:height" content="512" />
@@ -19,6 +19,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="canonical" href="https://werrad.io/" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon-192.png" type="image/png" />
   <link rel="apple-touch-icon" href="./icon-512.png" />
@@ -105,6 +106,16 @@
     .foot { margin-top:14px; text-align:center; font-size:0.74rem; color:var(--muted); max-width:520px; line-height:1.5; }
     .foot a { color:var(--muted); text-decoration:none; }
     .foot a:hover { color:var(--cyan); }
+    .migrate-banner {
+      display:none; align-items:flex-start; justify-content:space-between; gap:10px;
+      padding:10px 12px; border-radius:12px; font-size:0.8rem; line-height:1.45;
+      background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.42); color:#e0f2fe;
+    }
+    .migrate-close {
+      background:transparent; border:1px solid rgba(56,189,248,0.4); color:#bae6fd;
+      border-radius:8px; width:26px; height:26px; cursor:pointer; flex-shrink:0;
+      display:inline-flex; align-items:center; justify-content:center; font-size:0.82rem;
+    }
     @media (max-width: 480px) {
       .card { padding:16px; gap:14px; }
       .cover { width:70px; height:70px; }
@@ -128,6 +139,14 @@
         <button id="btnInstall" class="install-btn" type="button" title="WerrOzan FM'i uygulama olarak kur">📲 Kur</button>
         <div class="live-pill"><span class="dot"></span> <span id="liveState">CANLI</span></div>
       </div>
+    </div>
+
+    <div id="migrateBanner" class="migrate-banner" role="status">
+      <div id="migrateText">
+        <strong>Yeni Adres: werrad.io</strong><br />
+        Radyo artık <strong>werrad.io</strong> adresinde yayında. Önceden telefonunuza veya bilgisayarınıza kurduysanız eski kısayolu silip <strong>📲 Kur</strong> (iPhone/iPad'de Paylaş → Ana Ekrana Ekle) ile güncelleyebilirsiniz.
+      </div>
+      <button id="migrateClose" class="migrate-close" type="button" aria-label="Bildirimi kapat">✕</button>
     </div>
 
     <div class="now">
@@ -179,21 +198,53 @@
 
     let deferredPrompt = null;
     const btnInstall = document.getElementById("btnInstall");
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || "");
+    const isStandalone = window.matchMedia?.("(display-mode: standalone)")?.matches || window.navigator.standalone === true;
+    if (isIos && !isStandalone && btnInstall) {
+      btnInstall.style.display = "inline-flex";
+    }
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
       btnInstall.style.display = "inline-flex";
     });
     btnInstall.addEventListener("click", async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      try { await deferredPrompt.userChoice; } catch {}
-      deferredPrompt = null;
-      btnInstall.style.display = "none";
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        try { await deferredPrompt.userChoice; } catch {}
+        deferredPrompt = null;
+        btnInstall.style.display = "none";
+        return;
+      }
+      if (isIos && !isStandalone) {
+        const mb = document.getElementById("migrateBanner");
+        const mt = document.getElementById("migrateText");
+        if (mb && mt) {
+          mt.innerHTML = "<strong>iOS Kurulumu:</strong> Safari alt menüdeki <strong>Paylaş</strong> simgesine dokunup <strong>Ana Ekrana Ekle</strong> seçeneğini seçin.";
+          mb.style.display = "flex";
+        }
+      }
     });
     window.addEventListener("appinstalled", () => {
       deferredPrompt = null;
       btnInstall.style.display = "none";
+    });
+
+    (function initMigrationNotice() {
+      try {
+        const u = new URL(window.location.href);
+        if (u.searchParams.get("from") === "rad") {
+          const mb = document.getElementById("migrateBanner");
+          if (mb) mb.style.display = "flex";
+          u.searchParams.delete("from");
+          const clean = u.pathname + (u.searchParams.toString() ? `?${u.searchParams.toString()}` : "") + u.hash;
+          window.history.replaceState({}, "", clean || "/");
+        }
+      } catch {}
+    })();
+    document.getElementById("migrateClose")?.addEventListener("click", () => {
+      const mb = document.getElementById("migrateBanner");
+      if (mb) mb.style.display = "none";
     });
 
     const audio = document.getElementById("radioAudio");
@@ -259,7 +310,7 @@
           navigator.mediaSession.metadata = new MediaMetadata({
             title: t,
             artist: a,
-            album: "WerrOzan FM (rad.werr.io)",
+            album: "WerrOzan FM (werrad.io)",
             artwork: [
               { src: artSrc, sizes: "192x192", type: "image/png" },
               { src: artSrc, sizes: "512x512", type: "image/png" },
