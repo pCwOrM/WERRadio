@@ -5,6 +5,7 @@
 [![Radio-Browser Verified](https://img.shields.io/badge/Radio--Browser-Verified_MP3_192kbps-10b981?style=for-the-badge)](https://www.radio-browser.info/history/ea3f5612-dcc7-48e3-84c4-780ea182f096)
 [![Xiph Directory](https://img.shields.io/badge/Xiph_Icecast-Listed-0284c7?style=for-the-badge)](https://dir.xiph.org/search?q=WerrOzan)
 [![Internet-Radio](https://img.shields.io/badge/Internet--Radio-Live-dc2626?style=for-the-badge)](https://www.internet-radio.com/search/?radio=WerrOzan)
+[![GetMeRadio](https://img.shields.io/badge/GetMeRadio-werrozan--fm-9333ea?style=for-the-badge)](https://getme.radio/werrozan-fm)
 [![License: BSL 1.1](https://img.shields.io/badge/License-BSL_1.1-f59e0b?style=for-the-badge)](LICENSE)
 
 </div>
@@ -56,6 +57,7 @@ python -m http.server 8080 --directory web
 - **Doğrulama Durumu:** Verified (`lastcheckok: 1`, `ssl_error: 0`, `MP3 192 kbps`, `url_resolved: https://werrad.io/stream`, `TR-01 / Adana`, ilk doğrulama: `2026-12-21T14:12:13Z`)
 - **Xiph Icecast Directory:** https://dir.xiph.org/search?q=WerrOzan
 - **Internet-Radio.com:** https://www.internet-radio.com/search/?radio=WerrOzan
+- **GetMeRadio:** https://getme.radio/werrozan-fm *(Station ID: `12861` · https://www.getmeradio.com/stations/werrozan-fm-12861)*
 
 ## İşbirliği & Katkı Akışı
 
