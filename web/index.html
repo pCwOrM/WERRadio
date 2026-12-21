@@ -84,6 +84,15 @@
       cursor:pointer; font-family:inherit;
     }
     .btn-link:hover { color:var(--text); border-color:var(--cyan); }
+    .dir-wrap { display:grid; gap:7px; padding-top:6px; border-top:1px solid rgba(35,48,77,0.45); }
+    .dir-label { font-size:0.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; font-weight:700; text-align:center; }
+    .dir-links { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:7px; }
+    .dir-btn {
+      text-decoration:none; color:var(--muted); font-size:0.73rem; font-weight:600; min-height:36px;
+      padding:6px 6px; border-radius:9px; border:1px solid rgba(35,48,77,0.85); background:#080d17;
+      display:inline-flex; align-items:center; justify-content:center; text-align:center; white-space:nowrap;
+    }
+    .dir-btn:hover { color:var(--cyan); border-color:rgba(56,189,248,0.6); }
     .modal-overlay {
       position:fixed; inset:0; background:rgba(4,7,14,0.82); backdrop-filter:blur(6px);
       display:none; align-items:center; justify-content:center; padding:16px; z-index:100;
@@ -124,6 +133,7 @@
       .vol-wrap { width:100%; justify-content:space-between; }
       .vol-wrap input[type="range"] { flex:1; width:auto; }
       .links { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .dir-links { grid-template-columns:repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -174,6 +184,16 @@
       <a class="btn-link" href="https://ozan.werr.io/kesfet.html">🎧 Keşfet</a>
       <a class="btn-link" href="https://ozan.werr.io/">🎹 Stüdyo</a>
       <a class="btn-link" href="/stream.m3u">📻 .M3U</a>
+    </div>
+
+    <div class="dir-wrap" aria-label="Küresel Radyo Dizinleri">
+      <div class="dir-label">📡 Küresel Dizinlerde Dinle</div>
+      <div class="dir-links">
+        <a class="dir-btn" href="https://www.radio-browser.info/history/ea3f5612-dcc7-48e3-84c4-780ea182f096" target="_blank" rel="noopener">Radio-Browser</a>
+        <a class="dir-btn" href="https://dir.xiph.org/search?q=WerrOzan" target="_blank" rel="noopener">Xiph Icecast</a>
+        <a class="dir-btn" href="https://www.internet-radio.com/search/?radio=WerrOzan" target="_blank" rel="noopener">Internet-Radio</a>
+        <a class="dir-btn" href="https://getme.radio/werrozan-fm" target="_blank" rel="noopener">GetMeRadio</a>
+      </div>
     </div>
   </main>
 
