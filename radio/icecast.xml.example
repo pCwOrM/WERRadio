@@ -30,6 +30,11 @@
         <port>8080</port>
         <bind-address>127.0.0.1</bind-address>
     </listen-socket>
+    <mount type="normal">
+        <mount-name>/stream</mount-name>
+        <charset>UTF-8</charset>
+        <public>1</public>
+    </mount>
     <http-headers>
         <header name="Access-Control-Allow-Origin" value="*" />
     </http-headers>
