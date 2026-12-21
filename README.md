@@ -1,4 +1,4 @@
-# WERRadio (`rad.werr.io` / `werrad.io`)
+# WERRadio (`werrad.io`)
 
 **WERRadio**, WerrOzan 53-Koma & Güneş Dili AI müzik ekosisteminden beslenen, düşük bellekli (~120 MB RAM) ve minimum disk kullanımlı (<50 MB dönen arabellek) **7/24 kesintisiz internet radyosu** ve kurulabilir **PWA (App-Like)** radyo arayüzüdür.
 
@@ -7,7 +7,7 @@
 ```bash
 git clone https://github.com/pCwOrM/WERRadio.git && cd WERRadio
 python -m http.server 8080 --directory web
-# Tarayıcıda aç: http://localhost:8080  (veya canlı yayın: https://rad.werr.io)
+# Tarayıcıda aç: http://localhost:8080  (veya canlı yayın: https://werrad.io)
 ```
 
 ## Mimari
@@ -19,7 +19,7 @@ python -m http.server 8080 --directory web
 [ lexsrv — Liquidsoap 2.2.4 + Icecast 2.4.4 (127.0.0.1:8000, 192 kbps MP3, 2.5s crossfade) ]
           │
           ▼
-[ Apache2 (127.0.0.1:8088) + Cloudflare Tunnel ] ──► https://rad.werr.io / https://werrad.io
+[ Apache2 (127.0.0.1:8088) + Cloudflare Tunnel ] ──► https://werrad.io  (rad.werr.io → 301/PWA geçişi)
 ```
 
 ## Klasör Yapısı
