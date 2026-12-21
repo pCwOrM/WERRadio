@@ -25,7 +25,7 @@ python -m http.server 8080 --directory web
 [ ozan-api.werr.io (/v1/public/songs) ]
           │  (Fisher-Yates full-cycle shuffle, 1-2 track rolling buffer)
           ▼
-[ lexsrv — Liquidsoap 2.2.4 + Icecast 2.4.4 (127.0.0.1:8000, 192 kbps MP3, 2.5s crossfade) ]
+[ lexsrv — Liquidsoap 2.2.4 + Icecast 2.4.4 (127.0.0.1:8080, 192 kbps MP3, 2.5s crossfade, YP) ]
           │
           ▼
 [ Apache2 (127.0.0.1:8088) + Cloudflare Tunnel ] ──► https://werrad.io  (rad.werr.io → 301/PWA geçişi)
@@ -39,7 +39,7 @@ python -m http.server 8080 --directory web
 - `radio/` — Sunucu yayın bileşenleri:
   - `next_track.py`: Keşfet API'sinden sıradaki parçayı Fisher-Yates shuffle ile seçer, `/tmp/werrozan-radio/tracks` içinde en fazla 1–2 geçici dosya tutar ve `/var/www/rad.werr.io/catalog.json` önbelleğini günceller.
   - `werrozan.liq.example`: Liquidsoap 2.2.4 yapılandırma şablonu (`crossfade(duration=2.5)` + `mksafe`).
-  - `icecast.xml.example`: `127.0.0.1:8000` yerel dinlemeli, mobil uyku dayanımlı (`queue-size: 2097152`, `burst-size: 131072`) Icecast2 şablonu.
+  - `icecast.xml.example`: `127.0.0.1:8080` yerel dinlemeli, Xiph (`dir.xiph.org`) + `internet-radio.com` YellowPages ve mobil uyku dayanımlı (`queue-size: 2097152`, `burst-size: 131072`) Icecast2 şablonu.
   - `rad.werr.io.conf.example`: Güvenlik başlıklı Apache2 ters vekil şablonu.
 
 ## 📡 Canlı Yayın & Dizin Kimliği (Radio-Browser.info)
@@ -52,6 +52,7 @@ python -m http.server 8080 --directory web
 - **Radio-Browser.info İstasyon Sayfası:** https://www.radio-browser.info/history/ea3f5612-dcc7-48e3-84c4-780ea182f096
 - **Radio-Browser.info Arama:** https://www.radio-browser.info/search?name=WerrOzan%20FM
 - **Doğrulama Durumu:** Verified (`lastcheckok: 1`, `ssl_error: 0`, `MP3 192 kbps`, `url_resolved: https://werrad.io/stream`, `TR-01 / Adana`, ilk doğrulama: `2026-12-21T14:12:13Z`)
+- **Icecast YellowPages (YP):** `dir.xiph.org` & `internet-radio.com` (`public=true`, `http://werrad.io:8080/stream`)
 
 ## İşbirliği & Katkı Akışı
 

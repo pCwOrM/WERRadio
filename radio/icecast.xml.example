@@ -18,8 +18,16 @@
         <admin-password>__REDACTED__</admin-password>
     </authentication>
     <hostname>werrad.io</hostname>
+    <directory>
+        <yp-url-timeout>15</yp-url-timeout>
+        <yp-url>http://dir.xiph.org/cgi-bin/yp-cgi</yp-url>
+    </directory>
+    <directory>
+        <yp-url-timeout>15</yp-url-timeout>
+        <yp-url>http://icecast-yp.internet-radio.com</yp-url>
+    </directory>
     <listen-socket>
-        <port>8000</port>
+        <port>8080</port>
         <bind-address>127.0.0.1</bind-address>
     </listen-socket>
     <http-headers>

@@ -15,10 +15,10 @@
     </LocationMatch>
 
     ProxyPreserveHost On
-    ProxyPass /stream http://127.0.0.1:8000/stream
-    ProxyPassReverse /stream http://127.0.0.1:8000/stream
-    ProxyPass /status-json.xsl http://127.0.0.1:8000/status-json.xsl
-    ProxyPassReverse /status-json.xsl http://127.0.0.1:8000/status-json.xsl
+    ProxyPass /stream http://127.0.0.1:8080/stream
+    ProxyPassReverse /stream http://127.0.0.1:8080/stream
+    ProxyPass /status-json.xsl http://127.0.0.1:8080/status-json.xsl
+    ProxyPassReverse /status-json.xsl http://127.0.0.1:8080/status-json.xsl
 
     <Directory /var/www/rad.werr.io>
         Options -Indexes
@@ -48,10 +48,10 @@
     </LocationMatch>
 
     ProxyPreserveHost On
-    ProxyPass /stream http://127.0.0.1:8000/stream
-    ProxyPassReverse /stream http://127.0.0.1:8000/stream
-    ProxyPass /status-json.xsl http://127.0.0.1:8000/status-json.xsl
-    ProxyPassReverse /status-json.xsl http://127.0.0.1:8000/status-json.xsl
+    ProxyPass /stream http://127.0.0.1:8080/stream
+    ProxyPassReverse /stream http://127.0.0.1:8080/stream
+    ProxyPass /status-json.xsl http://127.0.0.1:8080/status-json.xsl
+    ProxyPassReverse /status-json.xsl http://127.0.0.1:8080/status-json.xsl
 
     Alias /catalog.json /var/www/rad.werr.io/catalog.json
     Alias /stream.m3u /var/www/rad.werr.io/stream.m3u
